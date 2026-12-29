@@ -1,6 +1,6 @@
 ---
 # The second caller every repository carries, as .github/workflows/train.yaml.
-# The renderer fills in 7ab715aae1cc4944a8b1858936f09b67aff7862d and v5.9.0 — the same
+# The renderer fills in a639fc5ff1f64dc10ae64c71b34337617c5f1d99 and v5.9.1 — the same
 # commit and tag as the Pipeline caller — and removes the schedule block
 # between the two markers where a central sweep covers the repository.
 #
@@ -19,10 +19,10 @@ on:
   #   gh workflow run train.yaml
   workflow_dispatch: {}
   # The sweep, for what no event reports (a resolved thread, a lost event).
-  # Four times a day: every Pipeline run that finishes starts the train
-  # already, and each scheduled run bills a minute.
+  # Once a day, after the nightly full Check: every Pipeline run that finishes
+  # starts the train already, and each scheduled run bills a minute.
   schedule:
-    - cron: 17 */6 * * *
+    - cron: 17 5 * * *
 
 permissions: {}
 
@@ -30,8 +30,8 @@ jobs:
   train:
     # The kill switch. A job-level condition, so a stopped train starts no runner.
     if: vars.TRAIN != 'off'
-    # v5.9.0
-    uses: maxbec/pipeline/.github/workflows/train.yaml@7ab715aae1cc4944a8b1858936f09b67aff7862d
+    # v5.9.1
+    uses: maxbec/pipeline/.github/workflows/train.yaml@a639fc5ff1f64dc10ae64c71b34337617c5f1d99
     permissions:
       contents: read
     # By name: `secrets: inherit` drops organization secrets when the called
